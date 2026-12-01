@@ -1,52 +1,45 @@
-# Santhosh Kumar — Portfolio (Glassmorphism)
+# Santhosh Kumar — Ubuntu-themed Portfolio
 
-Static HTML/CSS/JS portfolio, glassmorphism style, mobile responsive. No build step.
+Personal portfolio of **Santhosh Kumar**, styled as a Ubuntu 20.04 desktop simulation, built with Next.js & Tailwind CSS.
 
-Structure and page flow mirror the original reference portfolio: single-page nav-toggle
-(Home/About/Projects/Achievements/Research/Contact), Projects → category → detail pages,
-Achievements → Certificates / Snaps — restyled glass, made responsive.
-
-## Structure
-
-```
-Portfolio-Glass/
-  index.html                        Home/About/Projects/Achievements/Research/Contact (nav-toggle sections)
-  css/style.css
-  js/script.js
-  projects/
-    index.html                      category selector
-    iot.html                        project list (5 cards)
-    smart-level-crossing.html
-    smart-water-tank.html
-    smart-shoe-healthcare.html
-    smart-attendance-rfid.html
-    smart-security-rfid.html
-  achievements/
-    certificates.html                grid + zoom modal
-    snaps.html                       responsive gallery + lightbox
-  assets/images/
-    profile.png
-    projects/*                       project detail images
-    certificates/*                   certificate images
-    snaps/*                          snap photos
-```
+Content (About, Education, Skills, Projects, Achievements, Research, Resume) is presented as apps inside a simulated Ubuntu desktop. Licensed under MIT (see `LICENSE`).
 
 ## Run locally
 
-Open `index.html` in browser, or serve it:
+```
+npm install
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000).
 
 ```
-npx serve .
+npm run build
 ```
 
-## Deploy to GitHub Pages
+builds the production bundle.
 
-1. Push this folder as repo root (or a repo).
-2. Repo Settings → Pages → Source: `main` branch, `/ (root)`.
-3. Site goes live at `https://<username>.github.io/<repo>/`.
+## Contact form (optional)
 
-## Customize
+The "Contact Me" app (gedit) sends messages via [EmailJS](https://www.emailjs.com/). To make it work:
 
-- Edit content directly in `index.html`.
-- Colors/theme: CSS variables at top of `css/style.css` (`--accent`, `--bg`, etc).
-- Replace `assets/images/profile.png` with your own photo.
+1. Create an EmailJS account and a service (Gmail/Outlook).
+2. Create a `.env` file in the project root:
+
+```
+NEXT_PUBLIC_USER_ID = 'YOUR_USER_ID'
+NEXT_PUBLIC_TEMPLATE_ID = 'YOUR_TEMPLATE_ID'
+NEXT_PUBLIC_SERVICE_ID = 'YOUR_SERVICE_ID'
+```
+
+Without this, the form UI still works but sending will silently no-op.
+
+
+## Structure
+
+- `components/apps/santhosh.js` — the "About Santhosh" app (About / Education / Skills / Projects / Achievements / Research / Resume tabs)
+- `components/apps/gedit.js` — Contact Me
+- `components/apps/terminal.js` — a small simulated bash shell
+- `components/apps/chrome.js`, `settings.js`, `trash.js`, `calc.js` — supporting desktop apps
+- `apps.config.js` — the app registry (icons, favourites, desktop shortcuts)
+- `public/images/santhosh/` — profile photo, project photos, certificates & snaps copied from `Portfolio-main`
